@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" width="520" height="150">
+  <rect width="520" height="150" rx="12" fill="#fffbe6"/>
+  <line x1="30" y1="80" x2="490" y2="80" stroke="#3776ab" stroke-width="4"/>
+  <g font-family="sans-serif" font-size="13" text-anchor="middle" fill="#222">
+    <circle cx="50" cy="80" r="9" fill="#ffd43b" stroke="#3776ab" stroke-width="3"/><text x="50" y="58">1989</text><text x="50" y="110">идея</text>
+    <circle cx="150" cy="80" r="9" fill="#ffd43b" stroke="#3776ab" stroke-width="3"/><text x="150" y="58">1991</text><text x="150" y="110">0.9.0</text>
+    <circle cx="250" cy="80" r="9" fill="#ffd43b" stroke="#3776ab" stroke-width="3"/><text x="250" y="58">2000</text><text x="250" y="110">2.0</text>
+    <circle cx="350" cy="80" r="9" fill="#ffd43b" stroke="#3776ab" stroke-width="3"/><text x="350" y="58">2008</text><text x="350" y="110">3.0</text>
+    <circle cx="460" cy="80" r="9" fill="#ffd43b" stroke="#3776ab" stroke-width="3"/><text x="460" y="58">2020</text><text x="460" y="110">конец 2.x</text>
+  </g>
+</svg>

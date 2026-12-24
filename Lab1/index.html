@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Язык программирования Python</title>
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header" id="top">
+    <h1>Язык программирования Python</h1>
+    <p class="subtitle">Лабораторная работа №1 &middot; Вариант 5</p>
+  </header>
+
+  <main class="article">
+    <nav class="toc">
+      <h2>Содержание</h2>
+      <ol>
+        <li><a href="#history">История создания</a></li>
+        <li><a href="#overview">Краткий обзор языка</a></li>
+        <li><a href="#versions">Таблица версий</a></li>
+        <li><a href="#examples">Примеры кода</a></li>
+        <li><a href="#used">Использованные теги и CSS-свойства</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="history">
+        <h2>1. История создания</h2>
+        <img class="img-left" src="img/snake.svg" width="200" height="150" alt="Стилизованная змея">
+        <p>
+          <strong>Python</strong> (произносится «па́йтон», в русском языке распространено название «питон») —
+          высокоуровневый язык программирования общего назначения с динамической строгой типизацией и
+          автоматическим управлением памятью. Работа над языком началась в конце <time datetime="1989-12">1989 года</time>
+          в нидерландском институте <abbr title="Centrum Wiskunde &amp; Informatica">CWI</abbr>.
+          Автор языка — <em>Гвидо ван Россум</em>, который искал себе «хобби-проект» на рождественские каникулы.
+        </p>
+        <p>
+          Название языка произошло вовсе не от змеи, а от британского комедийного шоу
+          <q>Летающий цирк Монти Пайтона</q>. Первая публичная версия <b>0.9.0</b> была опубликована в
+          <time datetime="1991-02-20">феврале 1991 года</time>. Уже в ней были классы с наследованием,
+          обработка исключений, функции и базовые типы <code>list</code>, <code>dict</code>, <code>str</code>.
+        </p>
+        <p>
+          Версия 2.0 (2000 г.) принесла списковые включения и сборщик мусора, а версия 3.0 (2008 г.)
+          стала обратно <i>несовместимой</i> с предыдущей веткой — была исправлена часть
+          исторических ошибок дизайна. Поддержка Python 2 официально <del>продолжается</del>
+          <ins>завершена</ins> 1 января 2020 года.
+        </p>
+        <div class="clearfix"></div>
+
+        <figure>
+          <img class="img-center" src="img/timeline.svg" width="520" height="150" alt="Хронология версий Python">
+          <figcaption>Рис. 1. Основные вехи развития языка</figcaption>
+        </figure>
+
+        <blockquote>
+          Красивое лучше, чем уродливое. Явное лучше, чем неявное. Простое лучше, чем сложное.
+          <cite>— Тим Петерс, «Дзен Python» (PEP&nbsp;20)</cite>
+        </blockquote>
+      </section>
+
+      <hr>
+
+      <section id="overview">
+        <h2>2. Краткий обзор языка</h2>
+        <img class="img-right" src="img/code.svg" width="240" height="157" alt="Окно редактора с кодом на Python">
+        <p>
+          Python — <mark>интерпретируемый</mark> язык: исходный код компилируется в байт-код, который
+          исполняет виртуальная машина (эталонная реализация — <a class="ext" href="https://www.python.org/" target="_blank" rel="noopener">CPython</a>).
+          Блоки кода выделяются <strong>отступами</strong>, а не фигурными скобками, что делает программы
+          единообразными и легко читаемыми. Интерактивный режим запускается командой
+          <kbd>python3</kbd>, а выход из него — сочетанием <kbd>Ctrl</kbd>+<kbd>D</kbd>.
+        </p>
+        <p>
+          Подробнее о языке можно прочитать в
+          <a class="ext" href="https://ru.wikipedia.org/wiki/Python" target="_blank" rel="noopener">статье Википедии</a>
+          и в <a class="ext" href="https://docs.python.org/3/" target="_blank" rel="noopener">официальной документации</a>.
+          Примеры кода приведены <a href="#examples">ниже</a>.
+        </p>
+
+        <h3>Основные особенности (маркированный список)</h3>
+        <ul class="std">
+          <li>динамическая строгая типизация;</li>
+          <li>автоматическое управление памятью (подсчёт ссылок + сборщик мусора);</li>
+          <li>поддержка ООП, функционального и процедурного стилей;</li>
+          <li>огромная стандартная библиотека — «батарейки в комплекте».</li>
+        </ul>
+
+        <h3>Области применения (список с маркером-картинкой)</h3>
+        <ul class="img-marker">
+          <li>веб-разработка (Django, Flask, FastAPI);</li>
+          <li>анализ данных и машинное обучение (NumPy, pandas, PyTorch);</li>
+          <li>автоматизация и написание скриптов;</li>
+          <li>научные вычисления и обучение программированию.</li>
+        </ul>
+
+        <h3>Как начать (нумерованный список)</h3>
+        <ol class="numbered">
+          <li>Скачать интерпретатор с официального сайта.</li>
+          <li>Создать файл <code>hello.py</code>.</li>
+          <li>Запустить программу командой <kbd>python3 hello.py</kbd>.</li>
+        </ol>
+
+        <h3>Немного терминов</h3>
+        <dl>
+          <dt>PEP</dt>
+          <dd>Python Enhancement Proposal — документ с предложением по развитию языка.</dd>
+          <dt>PyPI</dt>
+          <dd>Каталог сторонних пакетов, устанавливаемых через <code>pip</code>.</dd>
+          <dt>GIL</dt>
+          <dd>Global Interpreter Lock — глобальная блокировка интерпретатора CPython.</dd>
+        </dl>
+
+        <aside class="note">
+          <small>Формула сложности сортировки <code>sorted()</code> (Timsort): O(n&middot;log<sub>2</sub>n),
+          а объём памяти растёт как n<sup>1</sup>.</small>
+        </aside>
+      </section>
+
+      <section id="versions">
+        <h2>3. Таблица версий</h2>
+        <table>
+          <caption>Таблица 1. Основные версии Python</caption>
+          <thead>
+            <tr>
+              <th>Версия</th>
+              <th>Год выпуска</th>
+              <th>Ключевые нововведения</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0.9.0</td><td>1991</td><td>Первая публичная версия: классы, исключения, модули</td></tr>
+            <tr><td>1.0</td><td>1994</td><td>lambda, map, filter, reduce</td></tr>
+            <tr><td>2.0</td><td>2000</td><td>Списковые включения, сборщик мусора, Unicode</td></tr>
+            <tr><td>3.0</td><td>2008</td><td>print() как функция, строки Unicode по умолчанию</td></tr>
+            <tr><td>3.6</td><td>2016</td><td>f-строки, аннотации переменных</td></tr>
+            <tr><td>3.10</td><td>2021</td><td>Сопоставление с образцом (match/case)</td></tr>
+            <tr><td>3.13</td><td>2024</td><td>Экспериментальный режим без GIL, новый REPL</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Всего в таблице: 7 версий</td></tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section id="examples">
+        <h2>4. Примеры кода</h2>
+
+        <h3>Функция и f-строка</h3>
+<pre><code><span class="cmt"># Приветствие пользователя</span>
+<span class="ctl">def</span> <span class="fn">greet</span>(<span class="var">name</span>: <span class="bi">str</span>) -&gt; <span class="bi">str</span>:
+    <span class="kw">return</span> <span class="str">f"Привет, </span>{<span class="var">name</span>}<span class="str">!"</span>
+
+<span class="fn">print</span>(<span class="fn">greet</span>(<span class="str">"Python"</span>))  <span class="out"># Привет, Python!</span></code></pre>
+
+        <h3>Класс и декоратор</h3>
+<pre><code><span class="kw">from</span> <span class="bi">dataclasses</span> <span class="kw">import</span> <span class="fn">dataclass</span>
+
+<span class="dec">@dataclass</span>
+<span class="ctl">class</span> <span class="bi">Point</span>:
+    <span class="var">x</span>: <span class="bi">float</span> = <span class="num">0.0</span>
+    <span class="var">y</span>: <span class="bi">float</span> = <span class="num">0.0</span>
+
+    <span class="ctl">def</span> <span class="fn">dist</span>(<span class="var">self</span>) -&gt; <span class="bi">float</span>:
+        <span class="kw">return</span> (<span class="var">self</span>.<span class="var">x</span> ** <span class="num">2</span> + <span class="var">self</span>.<span class="var">y</span> ** <span class="num">2</span>) ** <span class="num">0.5</span>
+
+<span class="var">p</span> = <span class="bi">Point</span>(<span class="num">3</span>, <span class="num">4</span>)
+<span class="fn">print</span>(<span class="var">p</span>.<span class="fn">dist</span>())  <span class="out"># 5.0</span></code></pre>
+
+        <h3>Списковое включение и цикл</h3>
+<pre><code><span class="var">squares</span> = [<span class="var">n</span> * <span class="var">n</span> <span class="kw">for</span> <span class="var">n</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>) <span class="kw">if</span> <span class="var">n</span> % <span class="num">2</span> == <span class="num">0</span>]
+
+<span class="kw">for</span> <span class="var">i</span>, <span class="var">value</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="var">squares</span>, <span class="var">start</span>=<span class="num">1</span>):
+    <span class="kw">if</span> <span class="var">value</span> &gt; <span class="num">50</span>:
+        <span class="kw">break</span>
+    <span class="fn">print</span>(<span class="str">f"</span>{<span class="var">i</span>}<span class="str">: </span>{<span class="var">value</span>}<span class="str">"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Цикл завершён без break"</span>)</code></pre>
+      </section>
+
+      <hr>
+
+      <section id="used">
+        <h2>5. Использованные теги и CSS-свойства</h2>
+        <h3>HTML-теги (57)</h3>
+        <div class="used"><ul class="std"><li>&lt;a&gt;</li><li>&lt;abbr&gt;</li><li>&lt;address&gt;</li><li>&lt;article&gt;</li><li>&lt;aside&gt;</li><li>&lt;b&gt;</li><li>&lt;blockquote&gt;</li><li>&lt;body&gt;</li><li>&lt;caption&gt;</li><li>&lt;cite&gt;</li><li>&lt;code&gt;</li><li>&lt;dd&gt;</li><li>&lt;del&gt;</li><li>&lt;div&gt;</li><li>&lt;dl&gt;</li><li>&lt;dt&gt;</li><li>&lt;em&gt;</li><li>&lt;figcaption&gt;</li><li>&lt;figure&gt;</li><li>&lt;footer&gt;</li><li>&lt;h1&gt;</li><li>&lt;h2&gt;</li><li>&lt;h3&gt;</li><li>&lt;head&gt;</li><li>&lt;header&gt;</li><li>&lt;hr&gt;</li><li>&lt;html&gt;</li><li>&lt;i&gt;</li><li>&lt;img&gt;</li><li>&lt;ins&gt;</li><li>&lt;kbd&gt;</li><li>&lt;li&gt;</li><li>&lt;link&gt;</li><li>&lt;main&gt;</li><li>&lt;mark&gt;</li><li>&lt;meta&gt;</li><li>&lt;nav&gt;</li><li>&lt;ol&gt;</li><li>&lt;p&gt;</li><li>&lt;pre&gt;</li><li>&lt;q&gt;</li><li>&lt;section&gt;</li><li>&lt;small&gt;</li><li>&lt;span&gt;</li><li>&lt;strong&gt;</li><li>&lt;sub&gt;</li><li>&lt;sup&gt;</li><li>&lt;table&gt;</li><li>&lt;tbody&gt;</li><li>&lt;td&gt;</li><li>&lt;tfoot&gt;</li><li>&lt;th&gt;</li><li>&lt;thead&gt;</li><li>&lt;time&gt;</li><li>&lt;title&gt;</li><li>&lt;tr&gt;</li><li>&lt;ul&gt;</li></ul></div>
+        <h3>CSS-свойства (59)</h3>
+        <div class="used"><ul class="std"><li>background</li><li>background-color</li><li>border</li><li>border-bottom</li><li>border-collapse</li><li>border-left</li><li>border-radius</li><li>bottom</li><li>box-shadow</li><li>box-sizing</li><li>caption-side</li><li>clear</li><li>color</li><li>column-gap</li><li>columns</li><li>content</li><li>cursor</li><li>display</li><li>float</li><li>font-display</li><li>font-family</li><li>font-size</li><li>font-style</li><li>font-variant</li><li>font-weight</li><li>gap</li><li>grid-template-columns</li><li>height</li><li>letter-spacing</li><li>line-height</li><li>list-style-image</li><li>list-style-type</li><li>margin</li><li>margin-bottom</li><li>margin-top</li><li>max-width</li><li>opacity</li><li>outline</li><li>overflow</li><li>overflow-x</li><li>padding</li><li>padding-bottom</li><li>padding-left</li><li>position</li><li>right</li><li>scroll-behavior</li><li>src</li><li>tab-size</li><li>text-align</li><li>text-decoration</li><li>text-indent</li><li>text-shadow</li><li>text-transform</li><li>transition</li><li>vertical-align</li><li>white-space</li><li>width</li><li>word-spacing</li><li>z-index</li></ul></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="page-footer">
+    <address>Статья подготовлена по материалам открытых источников, 2026 г.</address>
+    <a class="to-top" href="#top" title="Наверх">↑</a>
+  </footer>
+</body>
+</html>

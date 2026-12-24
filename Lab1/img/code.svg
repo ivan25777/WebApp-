@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" width="260" height="170">
+  <rect width="260" height="170" rx="10" fill="#1e1e2e"/>
+  <rect width="260" height="26" rx="10" fill="#313244"/>
+  <circle cx="16" cy="13" r="5" fill="#f38ba8"/><circle cx="32" cy="13" r="5" fill="#f9e2af"/><circle cx="48" cy="13" r="5" fill="#a6e3a1"/>
+  <g font-family="monospace" font-size="13">
+    <text x="14" y="52" fill="#cba6f7">def <tspan fill="#89b4fa">hello</tspan><tspan fill="#cdd6f4">(name):</tspan></text>
+    <text x="34" y="74" fill="#cba6f7">return <tspan fill="#a6e3a1">f"Привет, {name}!"</tspan></text>
+    <text x="14" y="104" fill="#89b4fa">print<tspan fill="#cdd6f4">(hello(</tspan><tspan fill="#a6e3a1">"мир"</tspan><tspan fill="#cdd6f4">))</tspan></text>
+    <text x="14" y="140" fill="#6c7086"># &gt;&gt;&gt; Привет, мир!</text>
+  </g>
+</svg>
