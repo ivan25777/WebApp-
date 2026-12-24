@@ -1,0 +1,209 @@
+/* Механические часы: animation, @keyframes, transform, transition */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 30%, #4a3b2c, #1d1610);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Корпус напольных часов */
+.clock-case {
+  position: relative;
+  width: 300px;
+  padding: 30px 0 20px;
+  background: linear-gradient(90deg, #5a3416, #8b5a2b 50%, #5a3416);
+  border-radius: 20px 20px 10px 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 6px #3d220d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.clock-case:hover {
+  transform: scale(1.08) rotate(-1deg);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), inset 0 0 0 6px #3d220d;
+}
+
+.roof {
+  position: absolute;
+  top: -38px;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-bottom: 40px solid #3d220d;
+}
+
+/* Циферблат */
+.dial {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 0%, #f3e6c8 70%, #d9c391 100%);
+  border: 10px solid #c9a227;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35), 0 0 0 4px #3d220d;
+  overflow: hidden;
+}
+
+.mark {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 4px;
+  height: 14px;
+  margin-left: -2px;
+  background: #3a2a1a;
+  transform-origin: 2px 104px;
+  transform: rotate(calc(var(--i) * 30deg));
+}
+
+.num {
+  position: absolute;
+  font-size: 20px;
+  font-weight: bold;
+  color: #3a2a1a;
+}
+
+.n12 { top: 22px; left: 50%; transform: translateX(-50%); }
+.n6  { bottom: 22px; left: 50%; transform: translateX(-50%); }
+.n3  { right: 24px; top: 50%; transform: translateY(-50%); }
+.n9  { left: 24px; top: 50%; transform: translateY(-50%); }
+
+/* Шестерёнки: зубья — штриховая рамка, вращаются в разные стороны */
+.gear {
+  position: absolute;
+  border-radius: 50%;
+  border: 6px dashed #b08d2e;
+  background: radial-gradient(circle, #c9a227 0 25%, #e8d49a 26% 100%);
+  opacity: 0.55;
+}
+
+.g-big {
+  width: 60px;
+  height: 60px;
+  left: 50px;
+  bottom: 52px;
+  animation: spin 8s linear infinite;
+}
+
+.g-small {
+  width: 40px;
+  height: 40px;
+  left: 98px;
+  bottom: 40px;
+  animation: spin 5.33s linear infinite reverse;
+}
+
+/* Стрелки: вращаются вокруг нижней точки (центр циферблата) */
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 4px 4px 0 0;
+  animation-name: spin;
+  animation-iteration-count: infinite;
+}
+
+.hour {
+  width: 8px;
+  height: 56px;
+  margin-left: -4px;
+  background: #1f150c;
+  animation-duration: 43200s; /* 12 часов */
+  animation-timing-function: linear;
+}
+
+.minute {
+  width: 5px;
+  height: 84px;
+  margin-left: -2.5px;
+  background: #1f150c;
+  animation-duration: 3600s; /* 60 минут */
+  animation-timing-function: linear;
+}
+
+.second {
+  width: 2px;
+  height: 96px;
+  margin-left: -1px;
+  background: #b3261e;
+  animation-duration: 60s;
+  animation-timing-function: steps(60); /* «тиканье» по одной секунде */
+}
+
+.pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #b3261e;
+  border: 3px solid #1f150c;
+  transform: translate(-50%, -50%);
+}
+
+/* Окно с маятником */
+.pendulum-box {
+  position: relative;
+  width: 160px;
+  height: 230px;
+  margin-top: 20px;
+  border-radius: 80px 80px 10px 10px;
+  background: linear-gradient(#2a1a0c, #1a0f06);
+  box-shadow: inset 0 0 20px #000;
+  overflow: hidden;
+}
+
+.pendulum {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 210px;
+  margin-left: -20px;
+  transform-origin: 50% 0;
+  animation: swing 2s ease-in-out infinite;
+}
+
+.rod {
+  width: 4px;
+  height: 160px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #8c6d1f, #e8c95a, #8c6d1f);
+}
+
+.bob {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2b3, #c9a227 55%, #7a5c12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.caption {
+  margin-top: 28px;
+  color: #d9c391;
+  font-style: italic;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Период качания маятника — 2 с (по секунде в каждую сторону) */
+@keyframes swing {
+  0%   { transform: rotate(13deg); }
+  50%  { transform: rotate(-13deg); }
+  100% { transform: rotate(13deg); }
+}

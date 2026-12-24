@@ -1,0 +1,221 @@
+/* Яхта: только HTML-блоки и CSS-фигуры, без изображений */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1c2b3a;
+}
+
+.scene {
+  position: relative;
+  width: 800px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(#7ec8f2 0%, #bfe6fb 60%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Солнце */
+.sun {
+  position: absolute;
+  top: 40px;
+  right: 80px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6b0 0%, #ffd23f 60%, #ffb800 100%);
+  box-shadow: 0 0 40px 15px rgba(255, 214, 63, 0.6);
+}
+
+/* Облака: основа + два «бугорка» через псевдоэлементы */
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 36px;
+  background: #fff;
+  border-radius: 40px;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud::before { width: 50px; height: 50px; top: -25px; left: 18px; }
+.cloud::after  { width: 64px; height: 64px; top: -34px; left: 50px; }
+
+.c1 { top: 80px; left: 90px; }
+.c2 { top: 150px; left: 360px; transform: scale(0.7); opacity: 0.9; }
+
+/* Птицы — две дуги из рамок */
+.bird {
+  position: absolute;
+  width: 30px;
+  height: 14px;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 14px;
+  border-top: 3px solid #334;
+  border-radius: 50% 50% 0 0;
+}
+
+.bird::before { left: 0; transform: rotate(-12deg); }
+.bird::after  { left: 13px; transform: rotate(12deg); }
+
+.b1 { top: 120px; left: 270px; }
+.b2 { top: 95px; left: 310px; transform: scale(0.7); }
+
+/* Море */
+.sea {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(#2a86c9, #0c4f84);
+}
+
+/* Яхта */
+.yacht {
+  position: absolute;
+  left: 230px;
+  bottom: 138px;
+  width: 340px;
+  height: 330px;
+}
+
+/* Мачта */
+.mast {
+  position: absolute;
+  left: 160px;
+  bottom: 60px;
+  width: 8px;
+  height: 270px;
+  background: #6b4b2a;
+  border-radius: 4px;
+}
+
+/* Флажок — треугольник из рамок */
+.flag {
+  position: absolute;
+  left: 168px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 34px solid #e63946;
+}
+
+/* Грот — прямоугольный треугольник слева от мачты */
+.sail-main {
+  position: absolute;
+  left: 20px;
+  bottom: 80px;
+  width: 0;
+  height: 0;
+  border-bottom: 230px solid #fdfdf6;
+  border-left: 138px solid transparent;
+}
+
+/* Цветная полоса на гроте: тот же треугольник, обрезанный clip-path */
+.sail-main.stripe {
+  border-bottom-color: #1d6fb8;
+  clip-path: polygon(0 62%, 100% 62%, 100% 72%, 0 72%);
+}
+
+/* Стаксель — треугольник справа от мачты */
+.sail-jib {
+  position: absolute;
+  left: 172px;
+  bottom: 80px;
+  width: 0;
+  height: 0;
+  border-bottom: 200px solid #f1efe2;
+  border-right: 120px solid transparent;
+}
+
+/* Рубка */
+.cabin {
+  position: absolute;
+  left: 100px;
+  bottom: 58px;
+  width: 150px;
+  height: 28px;
+  background: #f4f4f4;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.window {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2a3f55;
+  border: 2px solid #c9d2db;
+}
+
+/* Корпус — трапеция */
+.hull {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 340px;
+  height: 0;
+  border-top: 60px solid #ffffff;
+  border-left: 40px solid transparent;
+  border-right: 20px solid transparent;
+  filter: drop-shadow(0 4px 0 #0a3a62);
+}
+
+.hull-line {
+  position: absolute;
+  top: -40px;
+  left: -10px;
+  width: 300px;
+  height: 8px;
+  background: #e63946;
+  border-radius: 4px;
+}
+
+/* Волны — дуги из рамок кругов */
+.wave {
+  position: absolute;
+  width: 900px;
+  height: 40px;
+  left: -50px;
+  background:
+    radial-gradient(circle at 25px -5px, transparent 22px, #2a86c9 23px) repeat-x;
+  background-size: 50px 40px;
+}
+
+.wv1 { bottom: 100px; opacity: 0.95; }
+.wv2 {
+  bottom: 70px;
+  left: -25px;
+  background:
+    radial-gradient(circle at 25px -5px, transparent 22px, #1f6fae 23px) repeat-x;
+  background-size: 50px 40px;
+}
+.wv3 {
+  bottom: 40px;
+  background:
+    radial-gradient(circle at 25px -5px, transparent 22px, #145d97 23px) repeat-x;
+  background-size: 50px 40px;
+}

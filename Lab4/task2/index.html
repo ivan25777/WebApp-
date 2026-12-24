@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab4 — Задание 2. Механические часы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="clock-case">
+    <div class="roof"></div>
+
+    <div class="dial">
+      <!-- 12 часовых меток -->
+      <div class="mark" style="--i:0"></div>
+      <div class="mark" style="--i:1"></div>
+      <div class="mark" style="--i:2"></div>
+      <div class="mark" style="--i:3"></div>
+      <div class="mark" style="--i:4"></div>
+      <div class="mark" style="--i:5"></div>
+      <div class="mark" style="--i:6"></div>
+      <div class="mark" style="--i:7"></div>
+      <div class="mark" style="--i:8"></div>
+      <div class="mark" style="--i:9"></div>
+      <div class="mark" style="--i:10"></div>
+      <div class="mark" style="--i:11"></div>
+
+      <span class="num n12">XII</span>
+      <span class="num n3">III</span>
+      <span class="num n6">VI</span>
+      <span class="num n9">IX</span>
+
+      <!-- Видимые шестерёнки механизма -->
+      <div class="gear g-big"></div>
+      <div class="gear g-small"></div>
+
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+      <div class="pin"></div>
+    </div>
+
+    <div class="pendulum-box">
+      <div class="pendulum">
+        <div class="rod"></div>
+        <div class="bob"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="caption">Наведите курсор на часы, чтобы рассмотреть циферблат</p>
+
+  <script>
+    // Синхронизация анимации с текущим временем: отрицательная задержка
+    // запускает CSS-анимацию «с середины», т.е. с нужного угла.
+    const now = new Date();
+    const s = now.getSeconds() + now.getMilliseconds() / 1000;
+    const m = now.getMinutes() + s / 60;
+    const h = (now.getHours() % 12) + m / 60;
+    document.querySelector('.second').style.animationDelay = `-${s}s`;
+    document.querySelector('.minute').style.animationDelay = `-${m * 60}s`;
+    document.querySelector('.hour').style.animationDelay = `-${h * 3600}s`;
+  </script>
+</body>
+</html>
