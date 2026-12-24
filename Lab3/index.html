@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация автомобиля для продажи</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Регистрация автомобиля для продажи</h1>
+    <p class="hint">Поля, отмеченные <span class="req">*</span>, обязательны для заполнения.</p>
+
+    <form id="carForm" action="#" method="post" enctype="multipart/form-data">
+
+      <fieldset>
+        <legend>Автомобиль</legend>
+
+        <div class="field">
+          <label for="brand">Марка <span class="req">*</span></label>
+          <input type="text" id="brand" name="brand" list="brands" placeholder="Марка *" required>
+          <datalist id="brands">
+            <option value="Lada">
+            <option value="Toyota">
+            <option value="Kia">
+            <option value="Hyundai">
+            <option value="Volkswagen">
+            <option value="BMW">
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label for="model">Модель <span class="req">*</span></label>
+          <input type="text" id="model" name="model" placeholder="Модель *" required>
+        </div>
+
+        <div class="field">
+          <label for="year">Год выпуска <span class="req">*</span></label>
+          <input type="number" id="year" name="year" min="1950" max="2026" placeholder="Год выпуска *" required>
+        </div>
+
+        <div class="field">
+          <label for="body">Тип кузова <span class="req">*</span></label>
+          <select id="body" name="body" required>
+            <option value="" disabled selected>Тип кузова *</option>
+            <optgroup label="Легковые">
+              <option value="sedan">Седан</option>
+              <option value="hatchback">Хэтчбек</option>
+              <option value="wagon">Универсал</option>
+              <option value="coupe">Купе</option>
+            </optgroup>
+            <optgroup label="Повышенной проходимости">
+              <option value="suv">Внедорожник</option>
+              <option value="crossover">Кроссовер</option>
+              <option value="pickup">Пикап</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="vin">VIN-номер <span class="req">*</span></label>
+          <input type="text" id="vin" name="vin" maxlength="17" placeholder="VIN-номер (17 символов) *" required>
+        </div>
+
+        <div class="field">
+          <label for="mileage">Пробег, км <span class="req">*</span></label>
+          <input type="number" id="mileage" name="mileage" min="0" step="1" placeholder="Пробег, км *" required>
+        </div>
+
+        <div class="field">
+          <label for="engine">Объём двигателя, л</label>
+          <input type="number" id="engine" name="engine" min="0.6" max="8" step="0.1" placeholder="Объём двигателя, л">
+        </div>
+
+        <div class="field">
+          <span class="caption">Коробка передач <span class="req">*</span></span>
+          <div class="options">
+            <label class="opt"><input type="radio" name="gearbox" value="Механика" required> Механика</label>
+            <label class="opt"><input type="radio" name="gearbox" value="Автомат"> Автомат</label>
+            <label class="opt"><input type="radio" name="gearbox" value="Робот"> Робот</label>
+            <label class="opt"><input type="radio" name="gearbox" value="Вариатор"> Вариатор</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="color">Цвет кузова</label>
+          <input type="color" id="color" name="color" value="#c0c0c0" title="Цвет кузова">
+        </div>
+
+        <div class="field">
+          <label for="condition">Состояние (1–10): <output id="condOut" for="condition">7</output></label>
+          <input type="range" id="condition" name="condition" min="1" max="10" value="7"
+                 oninput="condOut.value = this.value">
+        </div>
+
+        <div class="field">
+          <span class="caption">Дополнительно</span>
+          <div class="options">
+            <label class="opt"><input type="checkbox" name="extras" value="Не битый"> Не битый</label>
+            <label class="opt"><input type="checkbox" name="extras" value="Один владелец"> Один владелец</label>
+            <label class="opt"><input type="checkbox" name="extras" value="Сервисная книжка"> Сервисная книжка</label>
+            <label class="opt"><input type="checkbox" name="extras" value="Зимняя резина"> Зимняя резина</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Условия продажи</legend>
+
+        <div class="field">
+          <label for="price">Цена, ₽ <span class="req">*</span></label>
+          <input type="number" id="price" name="price" min="1000" step="1000" placeholder="Цена, ₽ *" required>
+        </div>
+
+        <div class="field">
+          <label for="saleDate">Готов продать с</label>
+          <input type="date" id="saleDate" name="saleDate" title="Готов продать с">
+        </div>
+
+        <div class="field">
+          <label for="photos">Фотографии</label>
+          <input type="file" id="photos" name="photos" accept="image/*" multiple title="Фотографии">
+        </div>
+
+        <div class="field">
+          <label for="description">Описание</label>
+          <textarea id="description" name="description" rows="4" maxlength="1000"
+                    placeholder="Описание: комплектация, история обслуживания…"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Контакты продавца</legend>
+
+        <div class="field">
+          <label for="name">ФИО <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="ФИО *" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Телефон <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="Телефон: +7 900 000-00-00 *" required>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="E-mail">
+        </div>
+
+        <div class="field">
+          <label for="city">Город <span class="req">*</span></label>
+          <input type="text" id="city" name="city" placeholder="Город *" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Пароль для управления объявлением <span class="req">*</span></label>
+          <input type="password" id="password" name="password" minlength="6" placeholder="Пароль (не менее 6 символов) *" required>
+        </div>
+
+        <div class="field agree">
+          <label class="opt"><input type="checkbox" id="agree" name="agree" required>
+            Согласен с правилами размещения объявлений <span class="req">*</span></label>
+        </div>
+      </fieldset>
+
+      <div class="buttons">
+        <button type="submit">Разместить объявление</button>
+        <button type="reset" class="secondary">Очистить</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
