@@ -1,0 +1,140 @@
+/* Lab2, задание 2, вариант 5. Mobile-first: 320px -> 768px -> 1200px.
+   Высота одной ячейки 150px. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #000;
+  font: 12px Arial, sans-serif;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Ячейка: чёрная «рамка» 15px получается за счёт padding и background-clip */
+.c {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
+  padding: 15px;
+  background-clip: content-box;
+  color: #fff;
+  width: 100%;
+}
+
+.c10 { background-color: #CD5C5C; }
+.c11 { background-color: #DC143C; }
+.c12 { background-color: #8B0000; }
+.c20 { background-color: #FFC0CB; }
+.c21 { background-color: #FF69B4; }
+.c22 { background-color: #C71585; }
+.c30 { background-color: #ADFF2F; }
+.c31 { background-color: #00FF00; }
+.c32 { background-color: #32CD32; }
+.c33 { background-color: #00FA9A; }
+.c34 { background-color: #2E8B57; }
+.c35 { background-color: #006400; }
+.c36 { background-color: #9ACD32; }
+.c37 { background-color: #808000; }
+.c50 { background-color: #FFA07A; }
+.c51 { background-color: #FF4500; }
+.c52 { background-color: #FFA500; }
+.c60 { background-color: #BC8F8F; }
+.c61 { background-color: #F4A460; }
+.c62 { background-color: #D2691E; }
+.c63 { background-color: #8B4513; }
+.c64 { background-color: #A52A2A; }
+.c65 { background-color: #800000; }
+
+/* ========== 320px (по умолчанию) ========== */
+.b0 .c10,
+.b0 .c12 { width: 50%; }
+.b0 .c11 { display: none; }
+
+.b1-left { width: 100%; }
+.b1 .c22 { height: 300px; }
+
+.b2-left,
+.b2-right { width: 100%; }
+.b2 .row .c { width: 50%; }
+.b2 .c30 { display: none; }
+
+.b3 .c50 { display: none; }
+.b3 .c51,
+.b3 .c52 { width: 50%; }
+
+.g1, .g2, .g3 { display: contents; }
+.b4 .c60 { width: 50%; order: 1; }
+.b4 .c61 { width: 50%; order: 2; }
+.b4 .c63 { height: 300px; order: 3; }
+.b4 .c62 { height: 300px; order: 4; }
+.b4 .c64 { width: 50%; order: 5; }
+.b4 .c65 { width: 50%; order: 6; }
+
+/* ========== 768px ========== */
+@media (min-width: 768px) {
+  body { font-size: 14px; }
+
+  .b0 .c { width: 33.3333%; }
+  .b0 .c11 { display: flex; }
+
+  .b1-left { width: 50%; }
+  .b1 .c22 { width: 50%; }
+
+  .b2-left { width: 75%; }
+  .b2-right { width: 25%; }
+  .b2 .row .narrow { width: 33.3333%; }
+  .b2 .row .wide { width: 66.6667%; }
+  .b2 .c31 { height: 450px; }
+
+  .b3 .c50 { display: flex; }
+  .b3 .c { width: 33.3333%; }
+
+  .b4 .c { order: 0; height: 150px; }
+  .b4 .c60,
+  .b4 .c61,
+  .b4 .c64,
+  .b4 .c65 { width: 25%; }
+  .b4 .c62,
+  .b4 .c63 { width: 50%; }
+}
+
+/* ========== 1200px ========== */
+@media (min-width: 1200px) {
+  body { font-size: 16px; }
+
+  .b0 .c10,
+  .b0 .c12 { width: 25%; }
+  .b0 .c11 { width: 50%; }
+
+  .b1-left { width: 66.6667%; }
+  .b1 .c22 { width: 33.3333%; }
+
+  .b2 .row .narrow { width: 25%; }
+  .b2 .row .wide { width: 75%; }
+  .b2 .c30 { display: flex; }
+  .b2 .c31 { height: 300px; }
+
+  .b3 { justify-content: space-around; }
+  .b3 .c { width: 16.6667%; }
+
+  .g1, .g2, .g3 { display: flex; flex-wrap: wrap; }
+  .g1 { width: 25%; }
+  .b4 .c62 { width: 25%; height: 300px; }
+  .g2 { width: 50%; }
+  .g3 { width: 100%; }
+  .b4 .c60,
+  .b4 .c61,
+  .b4 .c63 { width: 100%; }
+  .b4 .c64,
+  .b4 .c65 { width: 50%; }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab2 — Задание 1</title>
+  <style>
+    /* Центрирование: корневой элемент — flex-контейнер на весь экран.
+       margin/padding/position не используются. */
+    html {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .number { display: flex; gap: 40px; }
+    .digit  { display: flex; flex-direction: column; gap: 6px; }
+    .row    { display: flex; gap: 6px; }
+    .sq     { width: 50px; height: 50px; }
+    .on     { background-color: #1f6feb; } /* единственный цвет */
+  </style>
+</head>
+<body>
+  <div class="number">
+    <div class="digit">
+      <div class="row"><div class="sq on"></div><div class="sq on"></div><div class="sq on"></div></div>
+      <div class="row"><div class="sq on"></div><div class="sq"></div><div class="sq on"></div></div>
+      <div class="row"><div class="sq on"></div><div class="sq"></div><div class="sq on"></div></div>
+      <div class="row"><div class="sq on"></div><div class="sq"></div><div class="sq on"></div></div>
+      <div class="row"><div class="sq on"></div><div class="sq on"></div><div class="sq on"></div></div>
+    </div>
+    <div class="digit">
+      <div class="row"><div class="sq on"></div><div class="sq on"></div><div class="sq on"></div></div>
+      <div class="row"><div class="sq on"></div><div class="sq"></div><div class="sq"></div></div>
+      <div class="row"><div class="sq on"></div><div class="sq on"></div><div class="sq on"></div></div>
+      <div class="row"><div class="sq"></div><div class="sq"></div><div class="sq on"></div></div>
+      <div class="row"><div class="sq on"></div><div class="sq on"></div><div class="sq on"></div></div>
+    </div>
+  </div>
+</body>
+</html>
