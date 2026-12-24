@@ -1,0 +1,15 @@
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f3f5f7;color:#1c2733}
+a{color:#2563eb;text-decoration:none} a:hover{text-decoration:underline}
+nav{background:#111827;padding:12px 20px;display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;font-weight:600} nav a.active{text-decoration:underline;color:#93c5fd}
+main{max-width:900px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:16px}
+input,textarea,button{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid #cbd5e1}
+input.invalid,textarea.invalid{border-color:#dc2626;background:#fef2f2}
+button{background:#2563eb;color:#fff;border:none;cursor:pointer} button:hover{background:#1d4ed8}
+button.danger{background:#dc2626} button.secondary{background:#64748b}
+table{width:100%;border-collapse:collapse} th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}
+tr[data-editable]{cursor:pointer} tr[data-editable]:hover{background:#eff6ff}
+.form{display:grid;gap:10px} .row{display:flex;gap:8px;flex-wrap:wrap} .error{color:#dc2626;font-size:14px}
+.post{border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:12px}
+.muted{color:#64748b;font-size:14px} .total{font-size:20px;font-weight:700;text-align:right}
