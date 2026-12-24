@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа 5 — Вариант 5</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f1f4f8; color: #1d2733; }
+    main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 24px; color: #0b5394; }
+    section { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px;
+              box-shadow: 0 3px 12px rgba(0,0,0,.06); }
+    h2 { font-size: 17px; margin: 0 0 6px; }
+    p.task { margin: 0 0 10px; color: #55606c; font-size: 14px; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; }
+    input { flex: 1 1 260px; padding: 8px 10px; font: inherit; border: 1px solid #b9c2cd; border-radius: 6px; }
+    button { padding: 8px 18px; font: inherit; color: #fff; background: #0b5394; border: 0; border-radius: 6px; cursor: pointer; }
+    .result { white-space: pre-wrap; font-family: Consolas, monospace; margin-top: 10px; min-height: 1em; }
+    .error { color: #d93025; }
+    .note { font-size: 13px; color: #66707c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Лабораторная работа №5 · Вариант 5</h1>
+    <p class="note">Результаты также выводятся в консоль браузера (F12 → Console).</p>
+
+    <section>
+      <h2>Задание 1. Грибы</h2>
+      <p class="task">Дано число грибов. Вывести число и слово «грибы» с правильным окончанием.</p>
+      <form id="f1">
+        <input id="n1" type="text" placeholder="Количество грибов, например 17" value="17">
+        <button type="submit">Вывести</button>
+      </form>
+      <div id="r1" class="result"></div>
+    </section>
+
+    <section>
+      <h2>Задание 2, часть А</h2>
+      <p class="task">Сумма элементов массива от начала до последнего элемента, у которого косинус отрицательный
+        (без методов Array).</p>
+      <form id="f2a">
+        <input id="a2" type="text" value="1 2 0.5 3.5 6 -1.2">
+        <button type="submit">Вычислить</button>
+      </form>
+      <div id="r2a" class="result"></div>
+    </section>
+
+    <section>
+      <h2>Задание 2, часть Б</h2>
+      <p class="task">С помощью методов Array удалить элементы, у которых сумма цифр модуля целой части нечётная.</p>
+      <form id="f2b">
+        <input id="a2b" type="text" value="12.5 -34.1 7 0.9 101 55 -2.7 46.3">
+        <button type="submit">Удалить</button>
+      </form>
+      <div id="r2b" class="result"></div>
+    </section>
+
+    <section>
+      <h2>Задание 4. Палиндром</h2>
+      <p class="task">Дано слово. Проверить, является ли оно палиндромом.</p>
+      <form id="f4">
+        <input id="w4" type="text" value="Шалаш">
+        <button type="submit">Проверить</button>
+      </form>
+      <div id="r4" class="result"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
